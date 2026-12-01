@@ -7,7 +7,7 @@ from psychopy.logging import DATA
 
 import consts
 from audio_utils import load_white_noise
-from auditory_stroop_experiment.consts import DATA_DIR
+from consts import DATA_DIR
 from trials import create_block_trials
 from ui import ExperimentUI
 from consent_generator import consent_generator
