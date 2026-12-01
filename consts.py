@@ -5,8 +5,10 @@ from pathlib import Path
 # ==============================================================================
 
 # Set to True to auto-generate placeholder tones/white noise when .wav files
-# are not yet present in ./stimuli/. Once you add your .wav files, the script
+# are not yet present in ./Experiment Files/. Once you add your .wav files, the script
 # will automatically load them instead.
+# !! Set to False before running real participants, otherwise a misnamed file
+# !! silently turns into a beep tone (logged as is_placeholder_tone in the CSV).
 USE_SYNTHETIC_FALLBACK = True
 
 # Number of times all 12 unique stimuli repeat inside each condition block
@@ -15,7 +17,7 @@ REPEATS_PER_BLOCK = 2
 
 # Constant volume levels (0.0 to 1.0) — keep target files RMS-normalized
 TARGET_VOLUME = 0.8
-WHITE_NOISE_VOLUME = 0.25
+WHITE_NOISE_VOLUME = 0.8    # same as TARGET_VOLUME -> SNR is set by prepare_stimuli.py --snr
 SAMPLE_RATE = 44100
 PLACEHOLDER_TONE_SEC = 0.600
 SYNTH_NOISE_SEC = 10
@@ -36,7 +38,7 @@ CAT_KEY = "right"             # Right arrow -> Cat (Female voice)
 # ==============================================================================
 
 BASE_DIR = Path(__file__).resolve().parent
-STIM_DIR = BASE_DIR / "stimuli"
+STIM_DIR = BASE_DIR / "Experiment Files"   # matches the folders in the repo
 DATA_DIR = BASE_DIR / "Raw Data"
 
 WHITE_NOISE_PLACEHOLDER = STIM_DIR / "white_noise.wav"
