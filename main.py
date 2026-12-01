@@ -1,21 +1,23 @@
 import csv
+import os
 import random
 from pathlib import Path
 from psychopy import core, gui, data
+from psychopy.logging import DATA
 
 import consts
 from audio_utils import load_white_noise
+from auditory_stroop_experiment.consts import DATA_DIR
 from trials import create_block_trials
 from ui import ExperimentUI
 from consent_generator import consent_generator
 
-SKIP_CONSENT = False
+DO_CONSENT = False
 
 consts.DATA_DIR.mkdir(exist_ok=True)
 
 CSV_FIELDNAMES = [
     "participant",
-    "session",
     "block_order",
     "block_number",
     "trial_in_block",
@@ -41,9 +43,21 @@ CSV_FIELDNAMES = [
 
 def get_participant_config() -> dict:
     """Shows the startup dialog and returns participant and block settings."""
+    files = os.listdir(DATA_DIR)
+    biggest_num = 0
+    for item in files:
+        if not item.startswith('sub-'):
+            continue
+        current_num = item[4:7]
+        current_num = int(current_num)
+        if current_num > biggest_num:
+            biggest_num = current_num
+    biggest_num +=1
+    pid = str(biggest_num)
+    while len(pid) < 3:
+        pid = '0'+ pid
     exp_info = {
-        "Participant ID": "001",
-        "Session": "01",
+        "Participant ID": pid,
         "Block Order": list(consts.LATIN_SQUARE_ORDERS.keys()),
         "Fullscreen": False,
     }
@@ -60,7 +74,6 @@ def get_participant_config() -> dict:
 
     return {
         "participant": exp_info["Participant ID"].strip() or "000",
-        "session": exp_info["Session"].strip() or "01",
         "block_sequence": block_sequence,
         "fullscreen": exp_info["Fullscreen"],
     }
@@ -91,7 +104,7 @@ def print_summary(results_summary: list[dict]) -> None:
 def run_experiment() -> None:
     config = get_participant_config()
     timestamp = data.getDateStr(format="%Y-%m-%d_%H-%M-%S")
-    csv_path = consts.DATA_DIR / f"sub-{config['participant']}_ses-{config['session']}_{timestamp}.csv"
+    csv_path = consts.DATA_DIR / f"sub-{config['participant']}_{timestamp}.csv"
     block_order_str = str(config["block_sequence"])
 
     white_noise_sound, _ = load_white_noise(consts.WHITE_NOISE_PLACEHOLDER)
@@ -148,7 +161,6 @@ def run_experiment() -> None:
 
             results_summary.append({
                 "participant": config["participant"],
-                "session": config["session"],
                 "block_order": block_order_str,
                 "block_number": block_num,
                 "trial_in_block": trial_idx,
@@ -183,6 +195,6 @@ def run_experiment() -> None:
 
 
 if __name__ == "__main__":
-    if SKIP_CONSENT:
+    if DO_CONSENT:
         consent_generator()
     run_experiment()
