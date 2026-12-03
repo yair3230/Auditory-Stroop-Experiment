@@ -117,7 +117,11 @@ def run_experiment() -> None:
             pass
         save_results_csv(csv_path, results_summary)
 
-    ui = ExperimentUI(fullscreen=config["fullscreen"], on_exit_cleanup=cleanup_on_exit)
+    ui = ExperimentUI(
+        fullscreen=config["fullscreen"],
+        on_exit_cleanup=cleanup_on_exit,
+        on_tick=white_noise_sound.ensure_playing,
+    )
     ui.show_message_screen(consts.WELCOME_MSG, show_emoji_legend=True)
 
     for block_num, condition_id in enumerate(config["block_sequence"], start=1):
@@ -184,6 +188,7 @@ def run_experiment() -> None:
             })
 
         if cond["noise"] == "noise":
+            print("stopping")
             white_noise_sound.stop()
 
     save_results_csv(csv_path, results_summary)

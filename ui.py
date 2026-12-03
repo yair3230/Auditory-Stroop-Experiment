@@ -1,7 +1,7 @@
 import random
 import platform
 from PIL import Image, ImageDraw, ImageFont
-from psychopy import visual, core, event
+from psychopy import visual, core, event, constants
 
 import consts
 
@@ -91,8 +91,9 @@ def render_emoji_image(
 class ExperimentUI:
     """Manages the PsychoPy window, visual stimuli, keyboard polling, and clean exit."""
 
-    def __init__(self, fullscreen: bool, on_exit_cleanup=None):
+    def __init__(self, fullscreen: bool, on_exit_cleanup=None, on_tick=None):
         self.on_exit_cleanup = on_exit_cleanup
+        self.on_tick = on_tick
         self.window_closed = False
 
         self.win = visual.Window(
@@ -219,7 +220,10 @@ class ExperimentUI:
         self.window_closed = True
 
     def check_quit(self):
-        """Handles Escape key or window 'X' button, running cleanup before exit."""
+        """Handles Escape key, window 'X' button, and background tick callbacks."""
+        if self.on_tick is not None:
+            self.on_tick()
+
         if hasattr(self.win, "winHandle") and self.win.winHandle is not None:
             try:
                 self.win.winHandle.dispatch_events()
@@ -227,9 +231,9 @@ class ExperimentUI:
                 pass
 
         if (
-            self.window_closed
-            or getattr(self.win, "_closed", False)
-            or "escape" in event.getKeys(keyList=["escape"])
+                self.window_closed
+                or getattr(self.win, "_closed", False)
+                or "escape" in event.getKeys(keyList=["escape"])
         ):
             if self.on_exit_cleanup is not None:
                 self.on_exit_cleanup()
@@ -298,7 +302,10 @@ class ExperimentUI:
                 break
             core.wait(0.001)
 
-        sound_obj.stop()
+        try:
+            sound_obj.stop()
+        except Exception:
+            pass
         return response_choice, rt_sec
 
     def run_iti(self) -> float:
