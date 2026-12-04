@@ -63,12 +63,12 @@ AUDIO_PLACEHOLDERS = {
             "dog": [
                 STIM_DIR / "verbal" / "female_dog_1.wav",  # Female 1: "כלב"
                 STIM_DIR / "verbal" / "female_dog_2.wav",  # Female 2: "כלב"
-                # STIM_DIR / "verbal" / "female_dog_3.wav",  # Female 3: "כלב"
+                STIM_DIR / "verbal" / "female_dog_3.wav",  # Female 3: "כלב"
             ],
             "cat": [
                 STIM_DIR / "verbal" / "female_cat_1.wav",  # Female 1: "חתול"
                 STIM_DIR / "verbal" / "female_cat_2.wav",  # Female 2: "חתול"
-                # STIM_DIR / "verbal" / "female_cat_3.wav",  # Female 3: "חתול"
+                STIM_DIR / "verbal" / "female_cat_3.wav",  # Female 3: "חתול"
             ],
         },
     },
@@ -89,12 +89,12 @@ AUDIO_PLACEHOLDERS = {
             "dog": [
                 STIM_DIR / "non_verbal" / "female_dog_1.wav",  # Female 1: "הב הב"
                 STIM_DIR / "non_verbal" / "female_dog_2.wav",  # Female 2: "הב הב"
-                # STIM_DIR / "non_verbal" / "female_dog_3.wav",  # Female 3: "הב הב"
+                STIM_DIR / "non_verbal" / "female_dog_3.wav",  # Female 3: "הב הב"
             ],
             "cat": [
                 STIM_DIR / "non_verbal" / "female_cat_1.wav",  # Female 1: "מיאו"
                 STIM_DIR / "non_verbal" / "female_cat_2.wav",  # Female 2: "מיאו"
-                # STIM_DIR / "non_verbal" / "female_cat_3.wav",  # Female 3: "מיאו"
+                STIM_DIR / "non_verbal" / "female_cat_3.wav",  # Female 3: "מיאו"
             ],
         },
     },
