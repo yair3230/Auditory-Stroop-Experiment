@@ -1,0 +1,10 @@
+participant,block_order,block_number,trial_in_block,condition_id,condition_name,noise,stim_type,speaker_gender,semantic_content,congruency,speaker_id,audio_file,is_placeholder_tone,correct_response,participant_response,accuracy,rt_sec,rt_ms,timed_out,iti_sec
+008,"[1, 2, 4, 3]",1,1,1,Condition_1_Quiet_Verbal,quiet,verbal,female,cat,congruent,1,female_cat_1.wav,False,cat,none,0,,,1,0.7557
+008,"[1, 2, 4, 3]",1,2,1,Condition_1_Quiet_Verbal,quiet,verbal,male,cat,incongruent,2,male_cat_2.wav,False,dog,none,0,,,1,0.7283
+008,"[1, 2, 4, 3]",1,3,1,Condition_1_Quiet_Verbal,quiet,verbal,female,dog,incongruent,3,female_dog_3.wav,False,cat,none,0,,,1,0.7971
+008,"[1, 2, 4, 3]",1,4,1,Condition_1_Quiet_Verbal,quiet,verbal,male,dog,congruent,2,male_dog_2.wav,False,dog,none,0,,,1,0.7162
+008,"[1, 2, 4, 3]",1,5,1,Condition_1_Quiet_Verbal,quiet,verbal,female,dog,incongruent,2,female_dog_2.wav,False,cat,none,0,,,1,0.7487
+008,"[1, 2, 4, 3]",1,6,1,Condition_1_Quiet_Verbal,quiet,verbal,female,cat,congruent,2,female_cat_2.wav,False,cat,none,0,,,1,0.6079
+008,"[1, 2, 4, 3]",1,7,1,Condition_1_Quiet_Verbal,quiet,verbal,female,cat,congruent,3,female_cat_3.wav,False,cat,none,0,,,1,0.7417
+008,"[1, 2, 4, 3]",1,8,1,Condition_1_Quiet_Verbal,quiet,verbal,male,cat,incongruent,3,male_cat_3.wav,False,dog,none,0,,,1,0.5997
+008,"[1, 2, 4, 3]",1,9,1,Condition_1_Quiet_Verbal,quiet,verbal,male,dog,congruent,3,male_dog_3.wav,False,dog,none,0,,,1,0.5731
